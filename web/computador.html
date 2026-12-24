@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body class="computador">
+<canvas id="neve" aria-hidden="true"></canvas>
+
+<main>
+  <section data-fase="cadastro" hidden>
+    <div class="duas">
+      <div>
+        <h1>Quem vai brincar de amigo secreto?</h1>
+        <form id="formNome" autocomplete="off">
+          <label for="nome">Nome do participante</label>
+          <div class="linhaNome">
+            <span id="previa" class="disco grande"></span>
+            <input id="nome" maxlength="18" placeholder="Ex.: Maria">
+            <button class="principal">Adicionar</button>
+          </div>
+          <fieldset>
+            <legend>Escolha o ícone</legend>
+            <div id="icones"></div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="painel">
+        <h2><span id="contagem"></span></h2>
+        <ul id="lista" class="pessoas"></ul>
+        <button id="irColeta" class="principal largo">Abrir para os celulares</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-fase="coleta" hidden>
+    <div class="duas coleta">
+      <div class="cartaoQr">
+        <img id="qr" alt="QR code para abrir o jogo no celular">
+        <p id="endereco"></p>
+        <label id="caixaRede" hidden>O celular não abre? Tente outra rede
+          <select id="rede"></select>
+        </label>
+      </div>
+      <div>
+        <h1>Aponte o celular para o código</h1>
+        <p class="apoio">Entre no mesmo Wi-Fi, encontre seu nome e conte quem você tirou. A resposta não aparece aqui.</p>
+        <p id="revisar" class="alerta" hidden></p>
+        <h2 id="progresso"></h2>
+        <ul id="respostas" class="pessoas"></ul>
+        <div class="acoes">
+          <button id="irDado" class="principal">Ir para o dado</button>
+          <button id="voltar" class="leve">Voltar aos participantes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-fase="dado" hidden>
+    <div class="centro">
+      <h1 id="tituloDado">Um dado só decide a ordem de todos</h1>
+      <div class="palco"><div id="dado"></div></div>
+      <button id="rolar" class="principal enorme">Rolar o dado</button>
+      <ol id="ordem"></ol>
+      <button id="comecar" class="principal enorme" hidden>Começar o jogo</button>
+    </div>
+  </section>
+
+  <section data-fase="mesa" hidden>
+    <div class="topo">
+      <div id="cartaoVez" class="cartao">
+        <div id="vezIcone"></div>
+        <div class="vezTexto">
+          <p id="rodada"></p>
+          <h1 id="vezNome"></h1>
+          <p id="proximo"></p>
+        </div>
+        <div class="vezAcoes">
+          <div id="lampadas" role="img"></div>
+          <button id="encerrar" class="principal"></button>
+          <button id="desfazer" class="leve escuro">Desfazer jogada</button>
+        </div>
+      </div>
+      <div id="cartaoAcertos" class="cartao" aria-live="polite">
+        <p>Acertos na mesa</p>
+        <strong id="acertos"></strong>
+        <small id="acertosNota"></small>
+      </div>
+    </div>
+    <div id="mesa">
+      <svg id="fios" aria-hidden="true"></svg>
+      <div><h2>Quem tirou</h2><div id="linha1" class="linha"></div></div>
+      <div><div id="linha2" class="linha"></div><h2>Amigo secreto</h2></div>
+    </div>
+  </section>
+
+  <section data-fase="fim" hidden>
+    <div class="fim">
+      <div id="campeao"></div>
+      <div>
+        <h2>Ranking</h2>
+        <ol id="ranking"></ol>
+      </div>
+      <div>
+        <h2>Quem tirou quem</h2>
+        <ul id="pares"></ul>
+      </div>
+      <div class="acoes">
+        <button id="denovo" class="principal">Jogar de novo com o mesmo grupo</button>
+        <button id="zerar" class="leve">Começar com outro grupo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="recomecar" class="leve" hidden>Recomeçar</button>
+<dialog id="confirmar">
+  <h2>Recomeçar o jogo?</h2>
+  <p>Os participantes continuam na lista. As respostas e a mesa serão apagadas.</p>
+  <form method="dialog" class="acoes">
+    <button class="leve escuro" value="nao">Continuar jogando</button>
+    <button class="principal" value="sim">Recomeçar</button>
+  </form>
+</dialog>
+<div id="aviso" role="status"></div>
+<canvas id="confete" aria-hidden="true"></canvas>
+<script src="/comum.js"></script>
+<script src="/computador.js"></script>
+</body>
+</html>

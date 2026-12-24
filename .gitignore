@@ -1,0 +1,6 @@
+# Respostas secretas da partida
+partida.json
+partida.json.tmp
+__pycache__/
+lib/bin/
+lib/share/
